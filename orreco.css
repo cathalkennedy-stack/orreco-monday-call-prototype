@@ -1,0 +1,260 @@
+/* Orreco 2026 brand — The Monday Call prototype
+   Source of truth: orreco-brand-context.md (27 Oct 2026, decisions to 23 Nov 2026).
+   Dark UI roles, solid 4% surface steps with a 10% edge, Aspekta + Geist Mono,
+   neutral buttons (no Sun Gold buttons), Sun Gold once per page as the focal point. */
+
+/* Aspekta from the brand asset pack (Typography/Fonts), self-hosted */
+@font-face{font-family:"Aspekta";src:url("Aspekta-400.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Aspekta";src:url("Aspekta-500.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Aspekta";src:url("Aspekta-550.otf") format("opentype");font-weight:550;font-style:normal;font-display:swap}
+
+:root{
+  /* Dark UI roles (section 3) */
+  --bg:#040506;          /* Neutral 10 */
+  --s1:#0E0F10;          /* surface step 1: cards, panels, footer */
+  --s2:#171819;          /* step 2: nested, hover, secondary buttons */
+  --s3:#212223;          /* step 3: pressed, selected, active */
+  --edge:#1C1D1E;        /* Ghostly 10% on Neutral 10, written solid */
+  --line:#343536;        /* Ghostly 20%: dividers, outline buttons */
+  --control:#646566;     /* Ghostly 40%: input and checkbox lines (brand checkbox-off value; 3.4:1 for WCAG 1.4.11) */
+  --text:#F3F4F7;        /* Ghostly */
+  --text-2:#C3C4C7;      /* Ghostly 80% */
+  --text-3:#939497;      /* Ghostly 60% */
+  --steel:#9FA6BC;
+  --onyx:#111317;
+  --sun:#FFEE00;         /* Sun Gold 5: one focal point per page, never UI chrome */
+  --error:#FF8A80;       /* form feedback only (not a brand colour; see accessibility notes) */
+
+  --font:"Aspekta",Helvetica,Arial,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  /* 4px base spacing; 8px-based section scale (8 16 24 48 72 96) */
+  --r-card:16px; --r-nest:8px; --r-btn:8px; --r-pill:6px;
+  --maxw:1296px; --gutter:24px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text-2);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;font-weight:400}
+img{max-width:100%;display:block}
+a{color:var(--text)}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+.icon{width:16px;height:16px;fill:currentColor;flex:none}
+
+.skip-link{position:absolute;left:16px;top:-60px;z-index:100;background:var(--text);color:var(--onyx);padding:10px 16px;border-radius:var(--r-btn);font-weight:500;text-decoration:none}
+.skip-link:focus{top:16px}
+
+/* Prototype URL strip (presentation only) */
+.proto-bar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 16px;background:var(--s1);border-bottom:1px solid var(--edge);font-size:13px;color:var(--text-3)}
+.proto-bar code{font-family:var(--mono);font-size:12px;color:var(--text-2);background:var(--s2);padding:3px 8px;border-radius:var(--r-pill);word-break:break-all}
+
+/* Type: Aspekta 550 headings at 100%, body 150–160%. Display sizes scale fluidly to full size at 1440px. */
+.label{font-family:var(--mono);font-weight:300;font-size:13px;line-height:1.4;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-3)}
+.label-sm{font-family:var(--mono);font-weight:300;font-size:11px;line-height:1.45;letter-spacing:2px;text-transform:uppercase;color:var(--text-3)}
+.display{font-weight:550;line-height:1;letter-spacing:-.02em;font-size:clamp(48px,8.9vw,128px);color:var(--text)}
+.h2{font-weight:550;line-height:1;letter-spacing:-.015em;font-size:clamp(36px,4.45vw,64px);color:var(--text)}
+.h3{font-weight:550;line-height:1;letter-spacing:-.01em;font-size:clamp(28px,3.05vw,44px);color:var(--text)}
+.h4{font-weight:550;line-height:1.1;letter-spacing:-.005em;font-size:24px;color:var(--text)}
+.gradient-text{background:linear-gradient(180deg,#F3F4F7 0%,#9FA6BC 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  padding-bottom:.12em;margin-bottom:-.12em}  /* room for descenders (y, g, p): background-clip:text paints only inside the box */
+.body-l{font-size:24px;line-height:1.5;color:var(--text-2)}
+.body{font-size:16px;line-height:1.6;color:var(--text-2)}
+.caption{font-size:13px;line-height:1.5;color:var(--text-3)}
+.stat-num{font-weight:550;line-height:1;letter-spacing:-.015em;font-size:clamp(36px,4.45vw,64px);color:var(--text)}
+
+/* Layout: 12-column grid, 24px gutter */
+.container{max-width:var(--maxw);margin:0 auto;padding:0 48px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+.section{padding:96px 0}
+.section.tight-top{padding-top:0}
+
+/* Top bar: opaque, flat, 10% edge */
+.topbar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--edge)}
+.topbar .container{height:64px;display:flex;align-items:center;justify-content:space-between}
+.wordmark{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.wordmark img{display:block;height:20px;width:auto}  /* official Ghostly wordmark, 112px wide (min 50px); x clearspace = 20px */
+.footer .wordmark img{height:24px}
+.nav-actions{display:flex;gap:8px;align-items:center}
+
+/* Buttons: 8px radius, 40px tall. Primary = Ghostly fill + Onyx text. No Sun Gold buttons. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--r-btn);
+  font:500 15px/1 var(--font);text-decoration:none;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn-primary{background:var(--text);color:var(--onyx);border-color:var(--text)}
+.btn-primary:hover{background:#E7E9EE;border-color:#E7E9EE}
+.btn-primary[disabled]{background:var(--s3);border-color:var(--s3);color:var(--text-3);cursor:progress}
+.btn-outline{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-outline:hover{background:var(--s2)}
+.btn-secondary{background:var(--s2);color:var(--text);border-color:var(--s2)}  /* inside cards and panels */
+.btn-secondary:hover{background:var(--s3);border-color:var(--s3)}
+.btn-lg{height:48px;padding:0 20px;font-size:16px}
+.btn-block{width:100%}
+.text-link{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--text-3)}
+
+/* Surfaces */
+.card{background:var(--s1);border:1px solid var(--edge);border-radius:var(--r-card);padding:32px}
+.nest{background:var(--s2);border-radius:var(--r-nest);padding:16px}
+
+/* Hero */
+.hero{padding:96px 0 0}
+.hero .label{grid-column:1/-1;margin-bottom:24px}
+.hero h1{grid-column:1/12}
+.hero .body-l{grid-column:1/9;margin-top:32px}
+.hero-actions{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:40px}
+.hero-actions .caption{color:var(--text-2)}
+
+/* Product preview: real UI on a dark ground, one feature */
+.preview{margin-top:72px}
+.preview-frame{background:var(--s1);border:1px solid var(--edge);border-radius:var(--r-card);padding:16px}
+.preview-frame img{width:100%;height:auto;border-radius:var(--r-nest)}
+.preview-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:16px;flex-wrap:wrap}
+.preview-bar figcaption{flex:1;min-width:260px}
+.scroll-hint{display:none;margin-top:8px}
+
+/* Offer + form */
+.offer .intro{grid-column:1/7}
+.offer .form-card{grid-column:8/13;align-self:start;position:sticky;top:88px}
+.offer .h2{margin-top:16px}
+.offer .quote-line{margin-top:24px;font-size:24px;line-height:1.4;color:var(--text);font-weight:400}
+.benefits{list-style:none;padding:0;margin:48px 0 0;display:grid;gap:0}
+.benefits li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:24px 0;border-top:1px solid var(--edge)}
+.benefits li:last-child{border-bottom:1px solid var(--edge)}
+.benefits strong{display:block;color:var(--text);font-weight:550;font-size:18px;line-height:1.2;margin-bottom:8px}
+
+.form-card h2{margin:12px 0 8px}
+.form-card .intro-line{color:var(--text-2);margin-bottom:24px}
+.field{display:grid;gap:6px;margin-bottom:20px}
+.field label,.role-group legend{font-weight:500;color:var(--text);font-size:14px;line-height:1.4;padding:0}
+.hint{font-size:13px;color:var(--text-3);margin-top:-2px}
+.input{width:100%;height:40px;padding:0 12px;border-radius:var(--r-nest);border:1px solid var(--control);background:transparent;color:var(--text);font:400 16px/1.4 var(--font)}
+.input::placeholder{color:var(--text-3)}
+.input:focus{outline:2px solid var(--text);outline-offset:1px;border-color:var(--text)}
+.input[aria-invalid="true"]{border-color:var(--error)}
+.role-group{border:0;padding:0;margin:0 0 20px}
+.role-group legend{margin-bottom:8px}
+.role-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;border-radius:var(--r-nest);
+  border:1px solid var(--control);color:var(--text-2);font-size:14px;line-height:1.25;cursor:pointer}
+.opt span .icon{visibility:hidden}
+.opt input:hover+span{background:var(--s2)}
+.opt input:checked+span{background:var(--s3);color:var(--text);border-color:var(--s3)}  /* selected = step 3, full-strength text */
+.opt input:checked+span .icon{visibility:visible}                                         /* plus a tick, so state isn't colour-only */
+.opt input:focus-visible+span{outline:2px solid var(--text);outline-offset:2px}
+.role-group[aria-invalid="true"] .opt span{border-color:var(--error)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--text-2);margin:4px 0 20px;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:2px 0 0;flex:none;border:1px solid var(--control);border-radius:4px;background:transparent;display:grid;place-items:center;cursor:pointer}
+.check input:checked{background:var(--text);border-color:var(--text)}
+.check input:checked::after{content:"";width:9px;height:5px;border-left:2px solid var(--onyx);border-bottom:2px solid var(--onyx);transform:translateY(-1px) rotate(-45deg)}
+.msg{font-size:13px;line-height:1.45;display:none;gap:6px;align-items:flex-start}
+.msg.show{display:flex}
+.msg.error{color:var(--error)}
+.msg.warn{color:var(--text-2)}
+.msg .icon{margin-top:1px}
+.error-summary{display:none;border-radius:var(--r-nest);padding:12px 16px;margin-bottom:20px;border:1px solid var(--error);background:var(--s2);color:var(--text);font-size:14px}
+.error-summary.show{display:block}
+.error-summary ul{margin:6px 0 0;padding-left:18px}
+.error-summary a{color:var(--error)}
+.form-status{font-size:13px;color:var(--text-2);margin-top:12px;min-height:1em}
+.privacy-note{font-size:13px;color:var(--text-3);margin-top:12px}
+
+/* Role cards */
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+.role-card{display:grid;gap:16px;align-content:start}
+.role-card .icon-lg{width:32px;height:32px;fill:var(--text)}
+.role-card .h4{margin-top:8px}
+
+/* Stats: let the numbers talk */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter)}
+.stat{display:grid;gap:16px;align-content:start;padding-top:24px;border-top:1px solid var(--line)}
+
+/* Data and privacy: a quiet data layer (labels + hairlines) */
+.privacy{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:32px}
+.privacy .copy{grid-column:1/7;display:grid;gap:24px;align-content:start}
+.privacy .facts{grid-column:8/13;list-style:none;padding:0;margin:0}
+.privacy .facts li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);color:var(--text)}
+.privacy .facts li:last-child{border-bottom:1px solid var(--line)}
+.privacy .facts .label-sm{text-align:right}
+
+/* Closing band */
+.closing{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:end}
+.closing h2{grid-column:1/8}
+.closing .right{grid-column:9/13;display:grid;gap:24px;justify-items:start}
+
+/* Footer: step 1 with a 10% edge */
+.footer{background:var(--s1);border-top:1px solid var(--edge);padding:72px 0 40px;margin-top:96px}
+.footer-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:32px}
+.footer .brand{grid-column:1/5;display:grid;gap:12px;align-content:start}
+.footer nav{grid-column:span 3}
+.footer ul{list-style:none;padding:0;display:grid;gap:8px;margin-top:16px}
+.footer a{color:var(--text-2);text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.copyright{margin-top:48px;padding-top:24px;border-top:1px solid var(--edge);font-size:13px;color:var(--text-3)}
+
+/* Thank You page */
+.confirm{display:grid;gap:24px;justify-items:start}
+.confirm .tick{width:48px;height:48px;border-radius:var(--r-nest);background:var(--s2);display:grid;place-items:center}
+.confirm .tick .icon{width:24px;height:24px;fill:var(--text)}
+.expect-grid{display:grid;grid-template-columns:7fr 5fr;gap:var(--gutter);align-items:start;margin-top:48px}
+.expect-list{list-style:none;padding:0;margin:16px 0 0}
+.expect-list li{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--edge)}
+.expect-list .ibox{width:40px;height:40px;border-radius:var(--r-nest);background:var(--s2);display:grid;place-items:center}
+.expect-list .ibox .icon{width:20px;height:20px;fill:var(--text)}
+.expect-list strong{color:var(--text);font-weight:550;display:block}
+.role-note{margin-top:16px;padding:16px;border-radius:var(--r-nest);background:var(--s2);color:var(--text)}
+.day-tabs{display:flex;gap:4px;padding:4px;border-radius:var(--r-nest);background:var(--s2);border:1px solid var(--line);margin-bottom:16px}
+.day-tabs button{flex:1;height:40px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--text-2);font:500 13px/1.2 var(--font);cursor:pointer}
+.day-tabs button[aria-pressed="true"]{background:var(--s3);color:var(--text)}
+.slots fieldset{border:0;padding:0;margin:0 0 16px}
+.slots legend{font-weight:500;color:var(--text);margin-bottom:10px;padding:0;font-size:14px}
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.time-grid .opt span{justify-content:center}
+.time-grid .opt span .icon{display:none}
+.booked{display:none}
+.booked.show{display:grid;gap:12px;justify-items:start}
+
+/* Responsive */
+@media (max-width:991px){
+  .container{padding:0 32px}
+  .hero h1,.hero .body-l{grid-column:1/-1}
+  .offer .intro,.offer .form-card{grid-column:1/-1}
+  .offer .form-card{position:relative;top:0;margin-top:48px}
+  .cards-3{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr);row-gap:32px}
+  .privacy .copy,.privacy .facts{grid-column:1/-1}
+  .closing h2,.closing .right{grid-column:1/-1}
+  .closing .right{margin-top:24px}
+  .expect-grid{grid-template-columns:1fr}
+  .footer .brand{grid-column:1/-1}
+  .footer nav{grid-column:span 6}
+}
+@media (max-width:767px){
+  .container{padding:0 20px}
+  .section{padding:72px 0}
+  .hero{padding-top:56px}
+  .body-l{font-size:20px}
+  .offer .quote-line{font-size:20px}
+  .card{padding:24px}
+  .preview-frame{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px}
+  .preview-frame picture,.preview-frame img{min-width:720px}
+  .scroll-hint{display:block}
+  .nav-actions .hide-sm{display:none}
+}
+@media (max-width:479px){
+  .role-options{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%}
+}
+/* .confirm is a one-column grid: stop the hero's 12-column placements (h1 1/12 etc.) creating implicit columns */
+.confirm{grid-template-columns:minmax(0,1fr)}
+.hero .confirm > *{grid-column:1 / -1}
+.confirm h1{max-width:1100px}
+
+/* Listen survey (Thank You page) */
+.listen-form{grid-column:8/13}
+.listen-options{grid-template-columns:1fr}
+.textarea{height:auto;min-height:88px;padding:10px 12px;resize:vertical;line-height:1.5}
+@media (max-width:991px){.listen-form{grid-column:1/-1}}
